@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSP Course Registration Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Constraint Satisfaction Problem</p>
+      <h1>CSP Course Registration Simulator</h1>
+      <p class="subtitle">
+        Select four courses, then watch MRV, forward checking, and backtracking build a conflict-free schedule.
+      </p>
+    </div>
+    <div class="status-card">
+      <span class="status-label">Selected</span>
+      <strong id="selected-count">0 / 4</strong>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="course-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Course Pool</h2>
+          <p>Choose exactly four courses.</p>
+        </div>
+        <div class="demo-buttons">
+          <button id="valid-demo-button" type="button">Valid Demo</button>
+          <button id="invalid-demo-button" type="button">No-Solution Demo</button>
+        </div>
+      </div>
+      <div id="course-list" class="course-grid"></div>
+    </section>
+
+    <section class="solver-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>CSP Solver</h2>
+          <p id="solver-status">Waiting for four courses.</p>
+        </div>
+        <div class="action-row">
+          <button id="run-button" class="primary-button" type="button" disabled>Run Solver</button>
+          <button id="reset-button" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="trace-window" id="trace-window">
+        <div class="trace-line muted">Solver trace will appear here.</div>
+      </div>
+
+      <div id="result-panel" class="result-panel empty">
+        <h2>Schedule Result</h2>
+        <p>Run the solver to generate a schedule.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
